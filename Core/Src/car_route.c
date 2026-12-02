@@ -58,13 +58,41 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+/* The track as one closed loop (2026-12-02). Start and stop at X in the
+ * middle of the diagonal, the car pointing down the diagonal; clockwise,
+ * right turns are negative. Three 10 s waypoint stops. The corners add up
+ * to a full turn (the gyro reads ~1.35 % low: -355.2 here is 360 real), so
+ * the car comes back to X pointing the way it started.
+ *
+ * Tuned on the track on 2026-12-02. 12:22 drifted about 1 m left on the left
+ * side and hit the top curb at an angle (top-left corner -84.8 -> -88.8).
+ * The bottom-left corner: -94.3 (13:05) and -93.8 (14:36) a little right,
+ * -93.3 (13:28) off the road to the left at 30 m; now -93.5. The top went
+ * too far down the hill at 41.5 m; now 40.75 m. The last corner takes what
+ * is left of the full turn, and the right side (11.4 m) and the diagonal
+ * back to X (18.57 m) close the loop on paper. 14:45 went all the way round
+ * on these values and came back to X.
+ *
+ * Placing the car on X 1 deg off turns the whole loop by 1 deg (0.7 m at the
+ * end of the left side), as much as the corrections above: tape a line.
+ * Run with sc 1108, rtu 222, rtl 2, so 0 (typed in on the car). */
 RouteStep routePlan[ROUTE_MAX_STEPS] = {
-  { ROUTE_STRAIGHT,  1.5f },
-  { ROUTE_TURN,    -120.0f },
-  { ROUTE_STRAIGHT,  1.5f },
-  { ROUTE_TURN,    -120.0f },
-  { ROUTE_STRAIGHT,  1.5f },
-  { ROUTE_TURN,    -120.0f },
+  { ROUTE_STRAIGHT, 20.45f },  /* X -> end of the diagonal */
+  { ROUTE_TURN,    -44.4f },   /* onto the bottom (45 deg) */
+  { ROUTE_STRAIGHT,  7.8f },   /* bottom, first half */
+  { ROUTE_WAIT,     10.0f },   /* waypoint 1 */
+  { ROUTE_STRAIGHT,  7.8f },   /* bottom, second half */
+  { ROUTE_TURN,    -93.5f },   /* onto the left side (-93.3 drifted off the road left, -93.8 and -94.3 a little right) */
+  { ROUTE_STRAIGHT, 42.5f },   /* left side */
+  { ROUTE_WAIT,     10.0f },   /* waypoint 2, top-left corner */
+  { ROUTE_TURN,    -88.8f },   /* onto the top, 90 deg (was -84.8: hit the top curb) */
+  { ROUTE_STRAIGHT, 40.75f },  /* top: 41.5 went too far down the hill */
+  { ROUTE_TURN,    -88.8f },   /* onto the right side (90 deg) */
+  { ROUTE_STRAIGHT,  4.2f },   /* right side, first part */
+  { ROUTE_WAIT,     10.0f },   /* waypoint 3 */
+  { ROUTE_STRAIGHT,  7.2f },   /* right side, rest (11.4 m in all) */
+  { ROUTE_TURN,    -39.7f },   /* onto the diagonal: what is left of the full turn */
+  { ROUTE_STRAIGHT, 18.57f },  /* back to X (closes the loop on paper) */
   { ROUTE_END,       0.0f }
 };
 
