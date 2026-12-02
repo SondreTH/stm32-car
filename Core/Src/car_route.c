@@ -41,28 +41,29 @@
 #include <ctype.h>
 
 /* The track route as tuned on the car on 2026-11-26 (run 7 went all the
- * way round). Right turns are negative. The 10 s waits before the turns
- * let the gyro zero settle while the car stands. Tuned together with
- * sc 1108, rtu 222, rtl 2 (typed in on the car). */
+ * way round), shifted to start in the middle of side 4 (s 40, after -44.4)
+ * with 10 s waits in the middle of s 11.1, before s 42.5, and at 5 m into
+ * s 13.5. Right turns are negative. */
 RouteStep routePlan[ROUTE_MAX_STEPS] = {
-  { ROUTE_TURN,      2.7f },   /* start: the loop turned 2.7 deg left (side 1 drifted right) */
-  { ROUTE_STRAIGHT, 42.5f },   /* side 1 */
-  { ROUTE_WAIT,     10.0f },
-  { ROUTE_TURN,    -84.8f },   /* corner 1: turned too far at -88.8 */
-  { ROUTE_STRAIGHT, 41.5f },   /* side 2 */
-  { ROUTE_WAIT,     10.0f },
-  { ROUTE_TURN,    -88.8f },   /* corner 2: 90 deg (the gyro reads ~1.35 % low) */
-  { ROUTE_STRAIGHT, 13.5f },   /* side 3 */
-  { ROUTE_WAIT,     10.0f },
-  { ROUTE_TURN,    -44.4f },   /* corner 3: 45 deg */
-  { ROUTE_STRAIGHT, 40.0f },   /* side 4, the diagonal */
-  { ROUTE_WAIT,     10.0f },
-  { ROUTE_TURN,    -44.4f },   /* corner 4: 45 deg */
-  { ROUTE_STRAIGHT, 11.1f },   /* side 5 */
-  { ROUTE_WAIT,     10.0f },
-  { ROUTE_TURN,    -88.8f },   /* last corner, back towards the start */
-  { ROUTE_STRAIGHT,  0.5f },   /* to the start line */
-  { ROUTE_END,       0.0f }
+  { ROUTE_STRAIGHT, 20.0f  },  /* start in the middle of the 40 m diagonal (after -44.4) */
+  { ROUTE_TURN,    -44.4f  },  /* corner 4: 45 deg */
+  { ROUTE_STRAIGHT,  5.55f },  /* first half of 11.1 m side */
+  { ROUTE_WAIT,     10.0f  },  /* 10 s wait in the middle of s 11.1 */
+  { ROUTE_STRAIGHT,  5.55f },  /* second half of 11.1 m side */
+  { ROUTE_TURN,    -88.8f  },  /* last corner, back towards the original start */
+  { ROUTE_STRAIGHT,  0.5f  },  /* to the original start line */
+  { ROUTE_TURN,      2.7f  },  /* original start-line heading adjustment */
+  { ROUTE_WAIT,     10.0f  },  /* 10 s wait when reaching s 42.5 */
+  { ROUTE_STRAIGHT, 42.5f  },  /* side 1 */
+  { ROUTE_TURN,    -84.8f  },  /* corner 1 */
+  { ROUTE_STRAIGHT, 41.5f  },  /* side 2 */
+  { ROUTE_TURN,    -88.8f  },  /* corner 2 */
+  { ROUTE_STRAIGHT,  5.0f  },  /* first 5 m of 13.5 m side */
+  { ROUTE_WAIT,     10.0f  },  /* 10 s wait after 5 m in s 13.5 */
+  { ROUTE_STRAIGHT,  8.5f  },  /* remaining 8.5 m of 13.5 m side */
+  { ROUTE_TURN,    -44.4f  },  /* corner 3: 45 deg */
+  { ROUTE_STRAIGHT, 20.0f  },  /* first half of 40 m diagonal, back to new start */
+  { ROUTE_END,       0.0f  }
 };
 
 bool  routeButton      = true;
